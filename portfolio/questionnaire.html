@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Classe Inversée</title>
+    <!-- Chargement sécurisé de Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .option-btn { transition: all 0.2s ease; }
+        .btn-correct { 
+            background-color: #ecfdf5 !important; 
+            border-color: #10b981 !important; 
+            color: #065f46 !important; 
+        }
+        .btn-incorrect { 
+            background-color: #fef2f2 !important; 
+            border-color: #ef4444 !important; 
+            color: #991b1b !important; 
+        }
+        /* Assure que le quiz est visible même si l'ancre est activée */
+        #quiz-section { scroll-margin-top: 80px; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md border-b border-slate-200 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex justify-between items-center">
+            <span class="font-bold text-slate-800">Mon Portfolio</span>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-600 hover:text-slate-900 text-sm font-medium">Accueil</a>
+                <div class="relative group">
+                    <button class="text-slate-900 text-sm font-bold border-b-2 border-slate-800 pb-1">Projets</button>
+                    <div class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 shadow-xl rounded-md py-2 hidden group-hover:block">
+                        <a href="#quiz-section" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Classe Inversée</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Autre Projet</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espacement pour la nav fixe -->
+    <div class="h-24"></div>
+
+    <!-- Contenu Principal -->
+    <main id="quiz-section" class="max-w-2xl mx-auto px-4 pb-20">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-10">
+            
+            <!-- Header Quiz -->
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-slate-800">Les Limites de l'IA</h1>
+                <p class="text-slate-500 text-sm mt-1">Évaluation interactive - Classe Inversée</p>
+                
+                <div class="mt-6">
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-indigo-600 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between mt-2">
+                        <span id="question-counter" class="text-xs font-bold text-slate-400 uppercase tracking-widest">Question 1 / 30</span>
+                        <span id="score-live" class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Score: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone Question -->
+            <div id="game-zone">
+                <div id="question-container">
+                    <h2 id="question-text" class="text-lg font-semibold text-slate-800 mb-6 leading-tight">Chargement du quiz...</h2>
+                    <div id="options-grid" class="grid gap-3">
+                        <!-- Boutons injectés ici -->
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback-panel" class="mt-8 p-5 rounded-lg border hidden">
+                    <div class="flex items-start gap-4">
+                        <div id="icon-box" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold">!</div>
+                        <div>
+                            <p id="feedback-title" class="font-bold text-sm uppercase mb-1"></p>
+                            <p id="feedback-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <button id="btn-next" class="mt-6 w-full bg-slate-900 text-white py-3 rounded-lg font-semibold hover:bg-slate-800 transition shadow-md">
+                        Continuer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Résultats Finaux -->
+            <div id="results-zone" class="hidden text-center py-10">
+                <div class="mb-6">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-50 text-indigo-600 rounded-full mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-800">Terminé !</h2>
+                    <p class="text-slate-500 mt-2">Voici votre bilan de connaissances</p>
+                </div>
+                
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 inline-block min-w-[200px] mb-8">
+                    <span id="final-score-val" class="text-5xl font-black text-slate-900">0</span>
+                    <span class="text-slate-400 text-2xl">/30</span>
+                </div>
+
+                <p id="final-msg" class="text-slate-600 mb-8 max-w-sm mx-auto font-medium"></p>
+                
+                <button onclick="window.location.reload()" class="flex items-center gap-2 mx-auto text-indigo-600 font-bold hover:text-indigo-800 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Recommencer le test
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Utilisation de guillemets standards et syntaxe sécurisée
+        const questions = [
+            { q: "Pourquoi l'IA est-elle considérée comme une 'boîte noire' ?", o: ["Consommation d'énergie élevée", "Difficulté à expliquer son raisonnement interne", "Stockage physique des données", "Absence de vision nocturne"], a: 1, f: "L'explicabilité est limitée : il est complexe de tracer précisément chaque décision d'un modèle profond." },
+            { q: "Que signifie le principe 'Garbage In, Garbage Out' ?", o: ["Recyclage des données obsolètes", "La qualité du résultat dépend de la qualité des données d'entrée", "Suppression automatique des erreurs", "Maintenance du cache système"], a: 1, f: "Si les données d'entraînement sont biaisées ou de mauvaise qualité, le modèle produira des résultats erronés." },
+            { q: "Qu'est-ce qu'une attaque adversariale ?", o: ["Une défaillance matérielle", "Une modification subtile des données pour tromper le modèle", "Une attaque par déni de service (DDoS)", "Un conflit entre deux IA"], a: 1, f: "L'ajout de 'bruit' imperceptible peut forcer un modèle à commettre une erreur de classification majeure." },
+            { q: "Quel est l'impact environnemental principal des grands modèles ?", o: ["Rejet de déchets plastiques", "Consommation d'électricité et d'eau pour le refroidissement", "Émission d'ondes électromagnétiques", "Aucun impact notable"], a: 1, f: "L'entraînement et l'hébergement des serveurs nécessitent des ressources énergétiques et hydrauliques massives." },
+            { q: "Quelle est l'origine courante des biais sexistes dans une IA ?", o: ["La personnalité du programmeur", "La reproduction des préjugés présents dans les données d'entraînement", "Une erreur de compilation du code", "Une volonté de l'algorithme"], a: 1, f: "L'IA ne fait que refléter statistiquement les biais contenus dans les textes ou images qu'elle a analysés." },
+            { q: "Comment réagit une IA face à un objet totalement inconnu ?", o: ["Elle crée un nouveau concept", "Elle risque une erreur de distribution", "Elle s'arrête immédiatement", "Elle l'apprend instantanément"], a: 1, f: "Le 'distribution shift' survient lorsque le modèle rencontre des données trop éloignées de sa base d'apprentissage." },
+            { q: "Dans le TP Boutique, pourquoi le total pouvait-il être négatif ?", o: ["Une erreur de devise", "L'absence de vérification des cas limites (remise > total)", "Un bug intrinsèque à Python", "Une stratégie commerciale"], a: 1, f: "L'IA génère souvent du code fonctionnel mais oublie les gardes-fous logiques élémentaires." },
+            { q: "Quelle obligation le RGPD impose-t-il concernant l'IA ?", o: ["La gratuité du service", "La transparence sur l'interaction avec un système automatisé", "Une vitesse de réponse minimale", "L'utilisation de serveurs européens uniquement"], a: 1, f: "Le droit à l'information est fondamental : l'utilisateur doit savoir s'il traite avec une machine." },
+            { q: "Qu'est-ce qu'une 'hallucination' pour un LLM ?", o: ["Un dysfonctionnement de l'interface", "La génération de faits erronés présentés avec assurance", "Une lenteur de traitement", "Une erreur de traduction"], a: 1, f: "Le modèle prédit des mots probables mais ne vérifie pas la véracité historique ou scientifique de ses affirmations." },
+            { q: "Quelle est la recommandation principale pour l'usage de l'IA ?", o: ["Automatisation totale", "Abandon de l'outil", "Maintien d'une vérification humaine critique", "Confiance aveugle dans les calculs"], a: 2, f: "Le principe de l'humain dans la boucle est essentiel pour valider la cohérence et l'éthique des résultats." },
+            { q: "Que désigne l'acronyme LLM ?", o: ["Long Life Model", "Large Language Model", "Logical Learning Machine", "Linked List Management"], a: 1, f: "Il s'agit des modèles de langage de grande taille entraînés sur d'immenses volumes de textes." },
+            { q: "Comment une IA traite-t-elle le sens des mots ?", o: ["Compréhension sémantique réelle", "Prédiction statistique basée sur le contexte", "Dictionnaire interne fixe", "Analyse étymologique"], a: 1, f: "L'IA calcule la probabilité de succession des jetons (tokens) sans en comprendre le concept profond." },
+            { q: "Quel est l'ordre de grandeur carbone pour l'entraînement de GPT-3 ?", o: ["10 kg de CO2", "Plus de 500 tonnes de CO2", "500 kg de CO2", "Insignifiant"], a: 1, f: "Cela représente des centaines de tonnes de CO2, équivalant à de nombreux vols longue distance." },
+            { q: "À quoi servent LIME et SHAP ?", o: ["Nettoyage de base de données", "Explication des décisions du modèle", "Compression des modèles", "Génération d'images"], a: 1, f: "Ces méthodes mathématiques aident à comprendre quelles variables ont influencé le résultat." },
+            { q: "Le concept de 'Distribution Shift' correspond à :", o: ["Une accélération du processeur", "Un décalage entre données d'entraînement et données réelles", "Un changement de format de fichier", "Une défaillance réseau"], a: 1, f: "Si l'environnement change, les performances du modèle peuvent chuter drastiquement." },
+            { q: "Quelle est la limite créative de l'IA ?", o: ["Incapacité à produire de l'art", "Recombinaison de motifs existants sans invention réelle", "Obligation d'utiliser des couleurs", "Lenteur de création"], a: 1, f: "L'IA est excellente pour imiter et varier, mais elle ne crée pas de nouveaux paradigmes." },
+            { q: "Sur quoi reposent les réseaux de neurones profonds ?", o: ["Algèbre linéaire et probabilités", "Biologie moléculaire", "Mécanique quantique", "Psychologie cognitive"], a: 0, f: "Le deep learning est avant tout une structure mathématique de calcul matriciel." },
+            { q: "Que signifie GIGO en informatique ?", o: ["Global Input, Global Output", "Garbage In, Garbage Out", "Get Info, Give Output", "Great Input, Good Output"], a: 1, f: "C'est l'idée que la sortie ne vaut jamais mieux que l'entrée." },
+            { q: "Pourquoi tester un code généré par IA ?", o: ["Parce que le code est lent", "Parce que l'IA peut omettre des failles de sécurité", "C'est une obligation légale", "Pour changer les noms de variables"], a: 1, f: "L'IA produit souvent des solutions valides en apparence mais vulnérables ou incomplètes." },
+            { q: "Qu'est-ce qu'un biais algorithmique ?", o: ["Une erreur de syntaxe", "Une déviation systématique par rapport à la neutralité", "Un virus informatique", "Une préférence de l'utilisateur"], a: 1, f: "Il provient souvent de déséquilibres dans les données historiques utilisées pour l'apprentissage." },
+            { q: "L'IA possède-t-elle une conscience ?", o: ["Oui", "Non, c'est une simulation mathématique", "Seulement les modèles avancés", "Dans certains cas spécifiques"], a: 1, f: "Aucun système actuel n'éprouve de conscience ou de sentiments, malgré les apparences." },
+            { q: "Quel est le coût d'entraînement des modèles de pointe ?", o: ["Quelques milliers d'euros", "Des millions, voire centaines de millions d'euros", "Le prix de l'électricité domestique", "C'est principalement gratuit"], a: 1, f: "Le coût du matériel et de l'énergie est colossal pour les modèles mondiaux." },
+            { q: "Pourquoi privilégier la lecture d'un fichier ligne par ligne ?", o: ["Pour la lisibilité du code", "Pour économiser la mémoire vive (RAM)", "Pour aller plus vite", "C'est une convention Python"], a: 1, f: "Charger un fichier trop gros d'un seul coup peut saturer la mémoire et faire planter le système." },
+            { q: "Où l'explicabilité est-elle indispensable ?", o: ["Dans le divertissement", "En médecine et dans le domaine juridique", "Pour la météo", "Pour le jeu vidéo"], a: 1, f: "Une erreur doit pouvoir être justifiée lorsqu'elle impacte des vies humaines." },
+            { q: "L'IA comprend-elle la causalité ?", o: ["Oui, c'est sa force", "Non, elle voit des corrélations sans lien de cause à effet", "Seulement en physique", "Si elle a assez de données"], a: 1, f: "Elle peut lier deux événements statistiquement sans comprendre pourquoi l'un cause l'autre." },
+            { q: "Une donnée 'Out-of-distribution' entraîne :", o: ["Une meilleure précision", "Une réponse imprévisible ou erronée", "Une mise à jour automatique", "Une optimisation du modèle"], a: 1, f: "Le modèle perd sa fiabilité lorsqu'il sort de son domaine de connaissance initial." },
+            { q: "Quelle est l'utilité du monitoring MLOps ?", o: ["Installer de nouvelles IA", "Détecter les dérives de performance dans le temps", "Payer les abonnements", "Changer le matériel"], a: 1, f: "Un modèle en production peut devenir moins précis à mesure que le monde réel change." },
+            { q: "L'IA peut-elle s'auto-améliorer indéfiniment ?", o: ["Oui, c'est inévitable", "Non, elle est limitée par ses données et son architecture", "Seulement si elle a accès à Internet", "Oui, via le machine learning"], a: 1, f: "Sans nouvelles données de qualité et recherche humaine, elle plafonne." },
+            { q: "L'Union Européenne régule l'IA via :", o: ["Le DMCA", "L'AI Act et le RGPD", "Le Copyright Act", "Le protocole HTTP"], a: 1, f: "L'Europe est pionnière dans la mise en place d'un cadre légal pour une IA éthique." },
+            { q: "Quel est le rôle d'un audit d'IA ?", o: ["Vendre des logiciels", "Identifier les risques, les biais et les failles", "Programmer plus vite", "Réparer les serveurs"], a: 1, f: "L'audit vérifie la conformité, la sécurité et l'équité des systèmes automatisés." }
+        ];
+
+        let index = 0;
+        let score = 0;
+
+        const qText = document.getElementById('question-text');
+        const grid = document.getElementById('options-grid');
+        const feedbackPanel = document.getElementById('feedback-panel');
+        const btnNext = document.getElementById('btn-next');
+        const pBar = document.getElementById('progress-bar');
+        const counter = document.getElementById('question-counter');
+        const scoreLive = document.getElementById('score-live');
+
+        function startQuestion() {
+            const data = questions[index];
+            qText.innerText = data.q;
+            grid.innerHTML = '';
+            feedbackPanel.classList.add('hidden');
+            
+            counter.innerText = "Question " + (index + 1) + " / " + questions.length;
+            pBar.style.width = ((index / questions.length) * 100) + "%";
+            scoreLive.innerText = "Score: " + score;
+
+            data.o.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = "option-btn w-full text-left p-4 rounded-xl border border-slate-200 text-sm font-medium hover:border-indigo-300 hover:bg-indigo-50 transition-all";
+                b.innerText = opt;
+                b.onclick = function() { validate(i); };
+                grid.appendChild(b);
+            });
+        }
+
+        function validate(choice) {
+            const correct = questions[index].a;
+            const btns = grid.querySelectorAll('button');
+            
+            btns.forEach(b => b.disabled = true);
+
+            const icon = document.getElementById('icon-box');
+            const title = document.getElementById('feedback-title');
+            const desc = document.getElementById('feedback-desc');
+
+            if(choice === correct) {
+                score++;
+                btns[choice].classList.add('btn-correct');
+                icon.className = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold bg-emerald-500";
+                icon.innerText = "✓";
+                title.innerText = "Excellent !";
+                title.className = "font-bold text-sm uppercase mb-1 text-emerald-700";
+            } else {
+                btns[choice].classList.add('btn-incorrect');
+                btns[correct].classList.add('btn-correct');
+                icon.className = "w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold bg-red-500";
+                icon.innerText = "✕";
+                title.innerText = "Dommage...";
+                title.className = "font-bold text-sm uppercase mb-1 text-red-700";
+            }
+
+            desc.innerText = questions[index].f;
+            feedbackPanel.classList.remove('hidden');
+            scoreLive.innerText = "Score: " + score;
+        }
+
+        btnNext.onclick = function() {
+            index++;
+            if(index < questions.length) {
+                startQuestion();
+            } else {
+                showFinal();
+            }
+        };
+
+        function showFinal() {
+            document.getElementById('question-container').classList.add('hidden');
+            feedbackPanel.classList.add('hidden');
+            document.getElementById('results-zone').classList.remove('hidden');
+            document.getElementById('final-score-val').innerText = score;
+            pBar.style.width = "100%";
+
+            let msg = "";
+            if(score >= 25) msg = "Expertise confirmée ! Vous maîtrisez parfaitement les limites techniques et éthiques de l'IA.";
+            else if(score >= 15) msg = "Bonne compréhension globale. Vous avez saisi l'essentiel des enjeux de la classe inversée.";
+            else msg = "Quelques concepts restent à approfondir pour bien cerner les risques liés à l'IA.";
+            
+            document.getElementById('final-msg').innerText = msg;
+        }
+
+        // Sécurité : attendre le chargement complet du DOM
+        document.addEventListener('DOMContentLoaded', startQuestion);
+    </script>
+</body>
+</html>
